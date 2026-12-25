@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M.M. KITAAB GHAR — Dates &amp; Dry Fruits | Guntakal</title>
-  <meta name="description" content="Order fresh Ajwa, Medjool, Sukkari, Kalmi &amp; Amber dates and dry fruits (Almonds, Cashews, Pistachios, Walnuts, Raisins) from M.M. KITAAB GHAR, Old Bus Stand, Guntakal via WhatsApp." />
+  <title>M.M. KITAAB GHAR — Dates, Dry Fruits &amp; Natural Store | Guntakal</title>
+  <meta name="description" content="Order quality Ajwa, Medjool, Sukkari, Kalmi &amp; Amber dates, dry fruits, and natural foods from M.M. KITAAB GHAR, Old Bus Stand, Guntakal via WhatsApp." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -21,13 +21,30 @@
           <span class="brand__sub">Dates &amp; Dry Fruits · Guntakal</span>
         </div>
       </div>
-      <a class="topbar__call" href="tel:+919949190675">Call 9949190675</a>
+      <div class="topbar__actions">
+        <a class="topbar__call" href="tel:+919949190675">Call 9949190675</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <!-- Simple 3-Pill Category Selector -->
+    <!-- Compact Hero Introduction -->
+    <section class="hero-intro" aria-labelledby="hero-heading">
+      <div class="container hero-intro__inner">
+        <p class="hero-intro__loc">Old Bus Stand, Guntakal · Andhra Pradesh</p>
+        <h1 class="hero-intro__title" id="hero-heading">Goodness in Every Purchase.</h1>
+        <p class="hero-intro__desc">
+          Discover quality dates, dry fruits, natural foods and carefully selected Islamic books.
+        </p>
+        <div class="hero-intro__actions">
+          <a class="btn-pill btn-pill--primary" href="#catalog-section">Explore Products ↓</a>
+          <a class="btn-pill btn-pill--secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/919949190675?text=Hello%20M.M.%20Kitaab%20Ghar!%20I%20would%20like%20to%20enquire%20about%20ordering%20products.">Order on WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" id="catalog-section">
+      <!-- Preserved 3-Pill Category Selector -->
       <div class="filter-bar" role="group" aria-label="Filter Dates or Dry Fruits" id="category-filters">
         <button type="button" class="filter-pill" data-filter="All" aria-pressed="true">All (10)</button>
         <button type="button" class="filter-pill" data-filter="Dates" aria-pressed="false">Dates (5)</button>
@@ -35,39 +52,65 @@
       </div>
     </div>
 
-    <!-- Wireframe Layout: Prev Peek | <- | Center Card | -> | Next Peek -->
-    <section class="showcase-wrap" aria-label="Dry Fruits & Dates Product Showcase">
+    <!-- Wireframe Interactive Showcase: Prev Peek | <- | Focused Product Card | -> | Next Peek -->
+    <section class="showcase-wrap" aria-label="Featured Product Carousel">
       <div class="showcase-stage" id="swipe-stage">
         <button type="button" class="peek-card peek-card--prev" id="peek-prev" aria-label="View previous product"></button>
 
-        <button type="button" class="nav-arrow" id="arrow-prev" aria-label="Previous product">←</button>
+        <button type="button" class="nav-arrow nav-arrow--prev" id="arrow-prev" aria-label="Previous product">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
 
-        <article class="product-card" id="active-product-card" aria-live="polite"></article>
+        <div class="card-viewport">
+          <article class="product-card" id="active-product-card" aria-live="polite"></article>
+        </div>
 
-        <button type="button" class="nav-arrow" id="arrow-next" aria-label="Next product">→</button>
+        <button type="button" class="nav-arrow nav-arrow--next" id="arrow-next" aria-label="Next product">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
 
         <button type="button" class="peek-card peek-card--next" id="peek-next" aria-label="View next product"></button>
       </div>
 
-      <!-- Primary BUY NOW Action directly beneath active product card -->
+      <!-- Primary BUY NOW + Quick WhatsApp Actions beneath active card -->
       <div class="buy-bar">
-        <button type="button" class="buy-now-btn" id="buy-now-btn">BUY NOW</button>
+        <div class="buy-actions">
+          <button type="button" class="buy-now-btn" id="buy-now-btn">BUY NOW</button>
+          <a class="direct-wa-btn" id="active-wa-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/919949190675">Order on WhatsApp →</a>
+        </div>
         <p class="counter-note" id="product-counter">1 of 10</p>
       </div>
 
       <!-- Quick jump chips -->
       <div class="quick-dots" id="quick-jump" aria-label="Quick item selector"></div>
     </section>
+
+    <!-- All Products Easy-Scan Responsive Grid -->
+    <section class="grid-section" id="all-products-section" aria-labelledby="grid-heading">
+      <div class="container">
+        <div class="grid-section__head">
+          <div>
+            <h2 class="grid-section__title" id="grid-heading">All Dates &amp; Dry Fruits</h2>
+            <p class="grid-section__sub" id="grid-count">Showing all 10 available products</p>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Floating Bottom-Right WhatsApp / Chat Icon (per wireframe) -->
-  <a class="wa-float" target="_blank" rel="noopener noreferrer" href="https://wa.me/919949190675?text=Assalamu%20Alaikum.%20I%20would%20like%20to%20enquire%20about%20Dates%20%26%20Dry%20Fruits%20at%20M.M.%20KITAAB%20GHAR." aria-label="Chat on WhatsApp">
+  <!-- Floating Bottom-Right WhatsApp / Chat Icon -->
+  <a class="wa-float" target="_blank" rel="noopener noreferrer" href="https://wa.me/919949190675?text=Hello%20M.M.%20Kitaab%20Ghar!%20I%20would%20like%20to%20enquire%20about%20Dates%20%26%20Dry%20Fruits." aria-label="Chat on WhatsApp">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
   </a>
 
-  <!-- WhatsApp Order Modal -->
+  <!-- Preserved Complete-Order WhatsApp Modal -->
   <div class="modal-backdrop" id="buy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -114,9 +157,9 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>M.M. KITAAB GHAR</strong> · Old Bus Stand, Guntakal, Andhra Pradesh, India.</p>
-      <p>Hours: <span class="placeholder-tag">[SHOP HOURS]</span> · Phone / WhatsApp: <a href="tel:+919949190675">9949190675</a></p>
+      <p><span id="store-hours-text">Contact us for current store hours.</span> · Call or WhatsApp: <a href="tel:+919949190675">9949190675</a></p>
     </div>
   </footer>
 
