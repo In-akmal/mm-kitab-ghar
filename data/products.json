@@ -3,7 +3,7 @@
     "name": "M.M. KITAAB GHAR",
     "phoneDisplay": "9949190675",
     "phoneHref": "tel:+919949190675",
-    "whatsappNumber": "919949190675",
+    "whatsappNumber": "9949190675",
     "address": "Old Bus Stand, Guntakal, Andhra Pradesh, India.",
     "hours": ""
   },
@@ -15,7 +15,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/ajwa-dates.webp",
+      "image": "assets/images/products/ajwa-dates.webp",
+      "alt": "Ajwa Dates — small, dark matte-black wrinkled dates arranged on a clean warm cream surface",
       "details": "Dark, velvety, gently sweet dates favoured for daily servings and elders.",
       "packs": ["250g", "500g", "1kg"]
     },
@@ -26,7 +27,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/medjool-dates.webp",
+      "image": "assets/images/products/medjool-dates.webp",
+      "alt": "Medjool Dates — large, plump caramel-brown soft dates on a warm cream surface",
       "details": "Large, plump, soft caramel-textured dates for family tables and gifting.",
       "packs": ["250g", "500g", "1kg"]
     },
@@ -37,7 +39,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/sukkari-dates.webp",
+      "image": "assets/images/products/sukkari-dates.webp",
+      "alt": "Sukkari Dates — golden-amber sweet dates on a warm neutral surface",
       "details": "Golden-amber, naturally honeyed dates enjoyed with tea or evening snacks.",
       "packs": ["500g", "1kg"]
     },
@@ -48,7 +51,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/kalmi-dates.webp",
+      "image": "assets/images/products/kalmi-dates.webp",
+      "alt": "Kalmi Dates — deep mahogany oval dates arranged neatly on a warm cream surface",
       "details": "Deep-mahogany, firm-chew dates with balanced everyday sweetness.",
       "packs": ["500g", "1kg"]
     },
@@ -59,7 +63,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/amber-dates.webp",
+      "image": "assets/images/products/amber-dates.webp",
+      "alt": "Amber Dates — fleshy chestnut-brown dates clustered on a warm cream surface",
       "details": "Long, fleshy soft-bite dates packed cleanly for guests and gift trays.",
       "packs": ["500g", "1kg", "Gift Box"]
     },
@@ -70,7 +75,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/almonds.webp",
+      "image": "assets/images/products/almonds.webp",
+      "alt": "Whole raw brown almonds with natural textured skins on a warm cream surface",
       "details": "Whole crisp almonds checked for freshness and packed cleanly in airtight pouches.",
       "packs": ["250g", "500g", "1kg"]
     },
@@ -81,7 +87,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/cashews.webp",
+      "image": "assets/images/products/cashews.webp",
+      "alt": "Whole creamy-white cashew kernels arranged neatly on a warm cream surface",
       "details": "Whole creamy-white cashew kernels ready for snacking, sweets, and kheer.",
       "packs": ["250g", "500g", "1kg"]
     },
@@ -92,7 +99,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/pistachios.webp",
+      "image": "assets/images/products/pistachios.webp",
+      "alt": "Roasted in-shell pistachios with vibrant green kernels on a warm cream surface",
       "details": "Green-kernel pistachios weighed to order for everyday family jars and festivities.",
       "packs": ["250g", "500g"]
     },
@@ -103,7 +111,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/walnuts.webp",
+      "image": "assets/images/products/walnuts.webp",
+      "alt": "Golden-brown shelled walnut halves clustered cleanly on a warm cream surface",
       "details": "Selected walnut kernels stored cool to keep their natural crunch intact.",
       "packs": ["250g", "500g"]
     },
@@ -114,7 +123,8 @@
       "inStock": true,
       "stockLabel": "IN STOCK",
       "price": null,
-      "image": "assets/products/raisins.webp",
+      "image": "assets/images/products/raisins.webp",
+      "alt": "Golden sun-dried translucent raisins arranged on a warm cream surface",
       "details": "Clean sun-dried sweet raisins for morning bowls, biryanis, and desserts.",
       "packs": ["250g", "500g", "1kg"]
     }

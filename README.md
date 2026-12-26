@@ -14,7 +14,7 @@ Open `http://localhost:8084`.
 - Submitting opens **WhatsApp (`9949190675`)** with the complete formatted order message ready for the customer to tap **Send**.
 - Note: Sending automatic silent WhatsApp notifications in the background (without customer tapping Send in WhatsApp) requires a Meta WhatsApp Business Cloud API / Twilio webhook on a server. This static site keeps orders free and instant with zero API fees.
 
-## Replacing Starter Product Illustrations with Real Photos
-1. Take crisp square/landscape photos of your Dates and Dry Fruits (`480 × 380 px` or similar `5:4` `.webp`).
-2. Save each photo into `assets/products/<id>.webp` matching the `id` in `data/products.json` (`ajwa-dates.webp`, `almonds.webp`, etc.).
-3. Update `"inStock": true` / `false` in `data/products.json` whenever stock changes, and replace `[SHOP HOURS]` in `index.html`.
+## Replacing Starter Product Photography with Actual Store Photos
+1. Photograph each Date or Dry Fruit in flat daylight (`640 × 480 px` or `4:3` landscape `.webp`, compressed under ~40 KB).
+2. Save each photo into `assets/images/products/<id>.webp` matching the `id` in `data/products.json` (`ajwa-dates.webp`, `almonds.webp`, etc.).
+3. Update `"price"`, `"inStock"`, or `"hours"` cleanly inside `data/products.json`.

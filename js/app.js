@@ -105,10 +105,40 @@
   function renderPeek(el, item, label) {
     if (!el || !item) return;
     el.innerHTML =
-      '<img src="' + esc(item.image) + '" alt="" width="120" height="95" />' +
+      '<img src="' + esc(item.image) + '" alt="" width="120" height="90" loading="lazy" decoding="async" />' +
       '<span class="peek-card__label">' + esc(label) + ": " + esc(item.name) + "</span>";
     el.setAttribute("aria-label", label + ": " + item.name);
   }
+
+  function bindImageFallback(container, fallbackLabel) {
+    if (!container) return;
+    container.querySelectorAll("img").forEach(function (img) {
+      if (img.dataset.errWired) return;
+      img.dataset.errWired = "1";
+      img.addEventListener("error", function () {
+        var box = document.createElement("div");
+        box.className = "img-fallback-box";
+        box.textContent = fallbackLabel || img.alt || "M.M. Kitaab Ghar";
+        if (img.parentNode) img.parentNode.replaceChild(box, img);
+      });
+    });
+  }
+
+  var cardRevealObserver =
+    "IntersectionObserver" in window &&
+    !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      ? new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: "120px 0px 0px 0px" }
+        )
+      : null;
 
   function renderGrid() {
     if (!gridEl) return;
@@ -125,10 +155,10 @@
         var waHref = buildWhatsAppUrl(item, defaultPack, 1);
 
         return (
-          '<article class="grid-card">' +
+          '<article class="grid-card' + (cardRevealObserver ? " is-reveal" : "") + '">' +
           '<div class="grid-card__top">' +
           '<div class="grid-card__img">' +
-          '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" width="480" height="380" loading="lazy" />' +
+          '<img src="' + esc(item.image) + '" alt="' + esc(item.alt || item.name) + '" width="640" height="480" loading="lazy" decoding="async" />' +
           "</div>" +
           '<div class="product-card__meta-row">' +
           '<span class="cat-tag">' + esc(item.category) + "</span>" +
@@ -149,6 +179,12 @@
         );
       })
       .join("");
+
+    gridEl.querySelectorAll(".grid-card").forEach(function (card, idx) {
+      var item = filtered[idx];
+      bindImageFallback(card, item && item.name);
+      if (cardRevealObserver) cardRevealObserver.observe(card);
+    });
 
     gridEl.querySelectorAll("button[data-buy-id]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -181,7 +217,7 @@
 
     cardEl.innerHTML =
       '<div class="product-card__img-box">' +
-      '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" width="480" height="380" />' +
+      '<img src="' + esc(item.image) + '" alt="' + esc(item.alt || item.name) + '" width="640" height="480" fetchpriority="high" decoding="async" />' +
       "</div>" +
       '<div class="product-card__meta-row">' +
       '<span class="cat-tag">' + esc(item.category) + "</span>" +
@@ -260,6 +296,9 @@
       triggerSlideAnimation(lastDirection);
       lastDirection = "";
     }
+    bindImageFallback(cardEl, item.name);
+    bindImageFallback(peekPrevEl, prevItem && prevItem.name);
+    bindImageFallback(peekNextEl, nextItem && nextItem.name);
   }
 
   function goTo(idx, direction) {
